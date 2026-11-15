@@ -99,17 +99,18 @@ def build_deb(staging: str, output: str) -> None:
     if not os.path.isdir(debian_dir):
         raise SystemExit(f"ERROR: {debian_dir} not found in staging directory")
 
-    # control member: ./DEBIAN/...
+    # control member: dpkg expects control files at the tar ROOT
+    # (./control, ./postinst, ...) — NOT under a ./DEBIAN prefix
     control_buf = io.BytesIO()
     with tarfile.open(fileobj=control_buf, mode="w", format=tarfile.GNU_FORMAT) as tf:
-        root_info = tarfile.TarInfo("./DEBIAN")
+        root_info = tarfile.TarInfo("./")
         root_info.type = tarfile.DIRTYPE
         root_info.mode = DIR_MODE
         root_info.mtime = _mtime()
         root_info.uid = root_info.gid = 0
         root_info.uname = root_info.gname = "root"
         tf.addfile(root_info)
-        _add_tree(tf, debian_dir, "./DEBIAN")
+        _add_tree(tf, debian_dir, ".")
     control_gz = gzip_bytes(control_buf.getvalue())
 
     # data member: everything except DEBIAN, rooted at ./
