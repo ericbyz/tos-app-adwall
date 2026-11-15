@@ -1,0 +1,44 @@
+[Unit]
+Description=AdWall - LAN DNS Ad-blocker (TOS)
+After=network.target
+StartLimitBurst=5
+StartLimitIntervalSec=60
+
+[Service]
+Type=simple
+User=adwall
+Group=adwall
+WorkingDirectory=/usr/local/adwall
+EnvironmentFile=/usr/local/adwall/adwall.env
+ExecStart=/usr/local/adwall/bin/adwall run
+TimeoutStartSec=30
+TimeoutStopSec=10
+
+# DNS listens on port 53 as the unprivileged "adwall" user
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+
+# Security hardening (TOS 7 review requires NoNewPrivileges/ProtectSystem/ProtectHome;
+# Restart= is intentionally omitted — service lifecycle is managed by the platform)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+MemoryDenyWriteExecute=true
+LockPersonality=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+SystemCallArchitectures=native
+
+# Blocklist cache, query logs and config live under ADWALL_DATA_DIR only
+ReadWritePaths=/var/lib/adwall
+
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,14 @@
+Package: adwall
+Version: 0.1.0
+Architecture: amd64
+Section: net
+Priority: optional
+Maintainer: ericbyz <ericbyz@users.noreply.github.com>
+Depends: systemd
+Description: LAN DNS ad-blocker with query logs (Pi-hole class)
+ AdWall is an original, lightweight DNS ad-blocker for TOS. It answers LAN
+ DNS queries, sinks advertising/tracking domains (hosts and AdGuard-syntax
+ blocklists fetched at runtime), and ships a Chinese-first web panel with
+ live query logs, per-source blocklist management, a whitelist and hot
+ settings. Floating-window mode inside the TOS desktop on port 18227.
+ Source and reproducible build: https://github.com/ericbyz/adwall
