@@ -20,5 +20,5 @@ ASSET_x86_64=adwall_0.1.0_linux_amd64.tar.gz
 ASSET_aarch64=adwall_0.1.0_linux_arm64.tar.gz
 
 # SHA256 of each pinned asset (verified by fetch_upstream.sh)
-SHA256_x86_64=522aa148159c15a78a820819596adbc1d4d6f7e4600b2dd09441a08539a959f3
-SHA256_aarch64=8acbabccf6d445555c36df1fc042ddb83bc466a96b1e1c21997f60ea8e6a7aff
+SHA256_x86_64=fb468d8f95cc2506fd42dd71f760ed0d64201212cf6deb8ef67ec340bb142a57
+SHA256_aarch64=441622e9b8bbba883d7b89eae4b479f4a29e9a978490da904916901ef4ae2bac

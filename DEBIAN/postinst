@@ -25,7 +25,7 @@ case "$1" in
         fi
         systemctl daemon-reload 2>/dev/null || true
         systemctl enable "${APPID}.service" 2>/dev/null || true
-        systemctl start "${APPID}.service" 2>/dev/null || true
+        systemctl restart "${APPID}.service" 2>/dev/null || true  # 升级时应用新二进制
         ;;
     *)
         ;;
